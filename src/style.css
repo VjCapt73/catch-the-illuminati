@@ -58,8 +58,8 @@ h1 em{background-image:linear-gradient(#fff7c6 10%,#ffdd86 43%,#d59942 66%,#ffdf
 .brand{color:#ffe6a4}#play{background:linear-gradient(#07082288,#08091f12 47%,#070720db 73%)}
 #home .pair{filter:drop-shadow(0 2px 3px #08041e)}
 #stage{transform-origin:50% 50%}
-#endRun{position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;border:1px solid #796694;border-radius:10px;padding:9px 20px;background:#130f2c;font:17px UI}
-#endRun:active{transform:translateX(-50%) scale(.97)}
+#pauseRun{position:absolute;right:0;bottom:-10px;border:1px solid #796694;border-radius:10px;padding:9px 20px;background:#130f2c;font:17px UI}
+#pauseRun:active{transform:scale(.97)}
 .panelBtns{display:flex;justify-content:center;gap:16px;align-items:center}
 #panel .secondary{margin:10px 0 0}#confirm{background:#792c41;border-color:#f89d8b}
 #contents .credit{font-size:13px;color:#c6bad1}
@@ -71,7 +71,7 @@ h1 em{background-image:linear-gradient(#fff7c6 10%,#ffdd86 43%,#d59942 66%,#ffdf
 .compact .mix output{min-width:49px}.compact .brand{font-size:28px}
 .compact .cell b,.compact .cell span{font-size:18px}.compact .cell strong{font-size:30px}
 .compact .score,.compact small,.compact #round,.compact #status,.compact footer{font-size:21px}
-.compact #endRun{font-size:24px;bottom:-19px;padding:11px 31px}
+.compact #pauseRun{font-size:24px;bottom:-19px;padding:11px 31px}
 .compact #choices button,.compact .secondary,.compact .pair button{font-size:26px;padding:14px}
 .compact #panel .sheet{width:1050px}.compact #contents p{font-size:22px}
 .compact #contents .credit{font-size:17px}.compact #contents .boardRow{font-size:23px;height:37px}
@@ -94,8 +94,8 @@ h1 em{background-image:linear-gradient(#fff7c6 10%,#ffdd86 43%,#d59942 66%,#ffdf
 .upright #menu{top:71%}.upright .primary{height:57px;font-size:26px;min-width:260px}
 .upright .pair{margin-top:15px;gap:17px}.upright .pair button{font-size:17px;padding:11px}
 .upright footer{bottom:18px;left:15px;right:15px;font-size:12px}.upright #status{font-size:11px;letter-spacing:.5px}
-.upright #endRun{left:auto;right:0;transform:none;bottom:-11px;padding:10px 16px;font-size:15px}
-.upright footer #endRun:not([hidden])+#hint{display:none}
+.upright #pauseRun{left:auto;right:0;transform:none;bottom:-11px;padding:10px 16px;font-size:15px}
+footer #pauseRun:not([hidden])+#hint{display:none}
 .upright #round{margin:76px auto 9px;font-size:15px}
 .upright #cue{font-size:31px;line-height:1.1}.upright #cue span,.upright #cue .gift{display:block;font-size:15px;margin:3px 0 0}
 .upright #play{background:linear-gradient(#06072066,transparent 38%,#090920d9 62%)}
@@ -141,3 +141,14 @@ h1 em{background-image:linear-gradient(#fff7c6 10%,#ffdd86 43%,#d59942 66%,#ffdf
 #stage .tools button:focus-visible{outline-offset:0}
 .upright #hint kbd{font-size:10px}
 .upright:not(.touch) #hint{font-size:10px}
+
+.telemetryNotice{margin:7px auto 0;max-width:90%;font:12px UI;color:#f0e7d6;line-height:1.35}.telemetryToggle{color:#ffe09e;font:inherit;text-decoration:underline;cursor:pointer;padding:4px;background:none;border:0} .upright .telemetryNotice{font-size:11px;margin-top:2px}
+
+/* Keep the reporting notice clear of the footer in online builds only. */
+#stage[data-reporting=true]:not(.upright) #menu{top:490px}
+#stage[data-reporting=true]:not(.upright) #home .pair{margin-top:14px}
+#stage[data-reporting=true].upright #menu{top:68%}
+#stage[data-reporting=true].upright #home .pair{margin-top:10px}
+
+/* Deliberate handoff: show that result navigation is briefly locked. */
+#done .action button:disabled{opacity:.55;cursor:default;transform:none;pointer-events:none}

@@ -19,3 +19,7 @@ PyCharm's documented contribution was prototype-stage editing and local executio
 - Timing targets and scoring are deterministic. A separate read-only window mirrors the live display.
 - A standard-library Python build script embeds authored source, existing PCM audio and licensed fonts into one offline HTML document.
 - The original music composition was created with AI assistance as a procedural synthesis script and is included for source transparency. No external musical sample is used by that script.
+
+## Competitive refinement
+
+The booth experience emphasizes a fair shared timing course, per-round scoring, cumulative rivalry and spectator feedback. The spectator view copies the actual player canvases, including both Watcher reveals, without a second scoring clock or audio playback. No external esports branding or proprietary game assets were added.
